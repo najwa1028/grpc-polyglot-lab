@@ -17,7 +17,6 @@ function main() {
   const client = new userProto.UserService(target, grpc.credentials.createInsecure());
   console.log("Mengirim request ke Go Server menggunakan Node.js...");
 
-  // Tunggu sampai server siap (maks 15 detik)
   client.waitForReady(Date.now() + 15000, (err) => {
     if (err) {
       console.error("Server tidak siap:", err);
@@ -25,7 +24,7 @@ function main() {
     }
     client.GetUserProfile({ user_id: 1 }, (error, response) => {
       if (!error) {
-        console.log(`Respon dari Server -> Nama: ${response.name}, Email: ${response.email}, Phone: ${response.phone}`);
+        console.log(`Respon dari Server -> Nama: ${response.name}, Email: ${response.email}, Telepon: ${response.phone}`);
       } else {
         console.error("Terjadi error:", error);
       }

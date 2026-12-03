@@ -2,7 +2,7 @@ services:
   go-server:
     build:
       context: ./go-server
-    container_name: go-server
+    container_name: grpc-go-server
     ports:
       - "50051:50051"
 
@@ -10,7 +10,7 @@ services:
     build:
       context: .
       dockerfile: python-client/Dockerfile
-    container_name: python-client
+    container_name: grpc-python-client
     environment:
       - GRPC_SERVER=go-server:50051
     depends_on:
@@ -20,7 +20,7 @@ services:
     build:
       context: .
       dockerfile: node-client/Dockerfile
-    container_name: node-client
+    container_name: grpc-node-client
     environment:
       - GRPC_SERVER=go-server:50051
     depends_on:

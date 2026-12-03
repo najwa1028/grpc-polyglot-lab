@@ -13,7 +13,7 @@ def run():
             wait_for_ready=True,
             timeout=15
         )
-        print(f"Respon dari Server -> Nama: {response.name}, Email: {response.email}, Phone: {response.phone}")
+        print(f"Respon dari Server -> Nama: {response.name}, Email: {response.email}, Telepon: {response.phone}")
 
 if __name__ == '__main__':
     run()
